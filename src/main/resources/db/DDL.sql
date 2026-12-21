@@ -5,8 +5,8 @@ CREATE TABLE policy (
                         customer_name VARCHAR(150) NOT NULL,
                         insurance_type VARCHAR(20) NOT NULL
                             CHECK (insurance_type IN ('MOTOR', 'HEALTH')),
-                        start_date DATE NOT NULL,
-                        end_date DATE NOT NULL,
+                        start_date TIMESTAMP NOT NULL,
+                        end_date TIMESTAMP NOT NULL,
                         premium_amount NUMERIC(12,2) NOT NULL CHECK (premium_amount > 0),
                         coverage_amount NUMERIC(12,2) NOT NULL CHECK (coverage_amount > 0),
 
@@ -18,7 +18,7 @@ CREATE TABLE claim (
                        claim_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
                        claim_reference VARCHAR(50) NOT NULL UNIQUE,
                        policy_id BIGINT NOT NULL,
-                       incident_date DATE NOT NULL,
+                       incident_date TIMESTAMP NOT NULL,
                        submitted_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
                        claim_amount NUMERIC(12,2) NOT NULL CHECK (claim_amount > 0),
                        claim_reason VARCHAR(150) NOT NULL,
@@ -71,20 +71,20 @@ CREATE TABLE claim_status_history (
 
 -- Indexes
 
-CREATE INDEX idx_claim_reference
-    ON claim(claim_reference);
-
-CREATE INDEX idx_policy_number
-    ON policy(policy_number);
-
-CREATE INDEX idx_claim_status
-    ON claim(status);
-
-CREATE INDEX idx_claim_submitted_at
-    ON claim(submitted_at);
-
-CREATE INDEX idx_claim_policy_id
-    ON claim(policy_id);
-
-CREATE INDEX idx_history_claim_id
-    ON claim_status_history(claim_id);
+-- CREATE INDEX idx_claim_reference
+--     ON claim(claim_reference);
+--
+-- CREATE INDEX idx_policy_number
+--     ON policy(policy_number);
+--
+-- CREATE INDEX idx_claim_status
+--     ON claim(status);
+--
+-- CREATE INDEX idx_claim_submitted_at
+--     ON claim(submitted_at);
+--
+-- CREATE INDEX idx_claim_policy_id
+--     ON claim(policy_id);
+--
+-- CREATE INDEX idx_history_claim_id
+--     ON claim_status_history(claim_id);

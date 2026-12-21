@@ -40,7 +40,7 @@ public class ClaimService {
 
         // 2. validate incident date against policy dates
         if (claim.getIncidentDate().isBefore(policy.getStartDate()) ||
-            claim.getIncidentDate().isEqual(policy.getEndDate())) {
+            claim.getIncidentDate().isAfter(policy.getEndDate())) {
 
             throw new RuntimeException("Incident date is outside policy period ");
         }
@@ -69,7 +69,7 @@ public class ClaimService {
         return claimRepository.findById(id).orElseThrow(() -> new RuntimeException("Claim not found"));
     }
 
-    private List<Claim> getAllClaims(){
+    public List<Claim> getAllClaims(){
         return claimRepository.findAll();
     }
 

@@ -31,3 +31,26 @@ build/
 
 ### VS Code ###
 .vscode/
+
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local secret configurations
+application-local.properties
+application-secret.properties
+
+# Logs
+*.log
+logs/
+
+# macOS
+.DS_Store
+
+# Database backups
+*.sql.gz
+*.dump
+*.backup
+

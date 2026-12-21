@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -35,5 +36,14 @@ public class Claim {
     @Enumerated(EnumType.STRING)
     private ClaimStatus status;
 
+    @PrePersist
+    public void prePersist(){
+        if (claimReference == null || claimReference.isBlank()){
+            claimReference = "CLM-" + UUID.randomUUID();
+        }
 
+        if (submittedAt == null){
+            submittedAt = LocalDateTime.now();
+        }
+    }
 }
