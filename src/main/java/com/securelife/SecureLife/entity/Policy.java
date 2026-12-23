@@ -21,7 +21,7 @@ public class Policy {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long policyId;
 
-    private Long policyNumber;
+    private String policyNumber;
 
     private String customerName;
 

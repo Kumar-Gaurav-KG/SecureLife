@@ -9,5 +9,5 @@ import java.util.Optional;
 
 public interface PolicyRepository extends JpaRepository<Policy, Long> {
 
-    Optional<Policy> findByPolicyId(String policyId);
+    Optional<Policy> findByPolicyNumber(String policyNumber);
 }
