@@ -10,6 +10,7 @@ import com.securelife.SecureLife.repository.ClaimRepository;
 import com.securelife.SecureLife.repository.ClaimStatusHistoryRepository;
 import com.securelife.SecureLife.repository.PolicyRepository;
 import com.securelife.SecureLife.specification.ClaimSpecification;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,6 +19,8 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 public class ClaimService {
@@ -215,5 +218,42 @@ public class ClaimService {
         claimRepository.findById(claimId).orElseThrow(() -> new RuntimeException("Claim not found"));
 
         return claimStatusHistoryRepository.findByClaim_ClaimIdOrderByChangedAtAsc(claimId);
+    }
+
+    public long getTotalClaims() {
+        return claimRepository.count();
+    }
+
+    public BigDecimal getTotalClaimedAmount() {
+        return claimRepository.findAll()
+                .stream()
+                .map(Claim::getClaimAmount)
+                .filter(amount -> amount != null)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    public Map<ClaimStatus, Long> getClaimCountByStatus() {
+        return claimRepository.findAll()
+                .stream()
+                .collect(Collectors.groupingBy(
+                        Claim::getStatus,
+                        Collectors.counting()
+                ));
+    }
+
+    // get top 3 policy by claim count
+    public List<Object[]> getTop3PoliciesByClaimCount() {
+        return claimRepository.findTop3PoliciesByClaimCount(
+                PageRequest.of(0, 3)
+        );
+    }
+
+    public Claim getClaimByReference(String claimReference) {
+        return claimRepository.findByClaimReference(claimReference)
+                .orElseThrow(() ->
+                        new RuntimeException(
+                                "Claim not found: " + claimReference
+                        )
+                );
     }
 }
